@@ -1,0 +1,30 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build universal app
+        run: |
+          chmod +x scripts/build.sh
+          ./scripts/build.sh
+
+      - name: Package app
+        run: |
+          cd build
+          ditto -c -k --sequesterRsrc --keepParent "Tellio Server.app" "Tellio-Server.zip"
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Tellio-Server
+          path: build/Tellio-Server.zip

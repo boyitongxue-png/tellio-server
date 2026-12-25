@@ -1,0 +1,14 @@
+# macOS
+.DS_Store
+*.app
+build/
+dist/
+
+# Xcode / SwiftPM (not used, but harmless)
+.build/
+.swiftpm/
+DerivedData/
+
+# Editor
+.idea/
+.vscode/
